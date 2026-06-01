@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Java Loops Test - 30 MCQs</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: #f0f2f5;
+            padding: 20px;
+        }
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 12px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            padding: 30px;
+        }
+        .header {
+            text-align: center;
+            border-bottom: 3px solid #FF6B35;
+            padding-bottom: 20px;
+            margin-bottom: 30px;
+        }
+        .header h1 { color: #333; margin-bottom: 10px; }
+        .timer {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            background: #FF6B35;
+            color: white;
+            padding: 15px 25px;
+            border-radius: 50px;
+            font-size: 20px;
+            font-weight: bold;
+            box-shadow: 0 4px 15px rgba(255,107,53,0.4);
+            z-index: 1000;
+        }
+        .question-block {
+            margin-bottom: 25px;
+            padding: 20px;
+            background: #f8f9fa;
+            border-left: 4px solid #FF6B35;
+            border-radius: 8px;
+        }
+        .question-block h3 {
+            color: #333;
+            margin-bottom: 15px;
+            font-size: 16px;
+        }
+        .code {
+            background: #282c34;
+            color: #abb2bf;
+            padding: 15px;
+            border-radius: 6px;
+            margin: 10px 0;
+            font-family: 'Courier New', monospace;
+            overflow-x: auto;
+            white-space: pre-wrap;
+        }
+        .options label {
+            display: block;
+            padding: 12px;
+            margin: 8px 0;
+            background: white;
+            border: 2px solid #e0e0e0;
+            border-radius: 6px;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+        .options label:hover {
+            border-color: #FF6B35;
+            background: #fff3ef;
+        }
+        .options input[type="radio"] {
+            margin-right: 10px;
+        }
+        .btn {
+            display: block;
+            width: 100%;
+            padding: 15px;
+            background: #FF6B35;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-size: 18px;
+            font-weight: bold;
+            cursor: pointer;
+            margin-top: 30px;
+        }
+        .btn:hover { background: #E55A2B; }
+        .result {
+            display: none;
+            text-align: center;
+            padding: 30px;
+        }
+        .score {
+            font-size: 48px;
+            color: #FF6B35;
+            font-weight: bold;
+            margin: 20px 0;
+        }
+        .result-details {
+            text-align: left;
+            margin-top: 30px;
+        }
+        .correct { background: #d4edda; border-left: 4px solid #28a745; }
+        .incorrect { background: #f8d7da; border-left: 4px solid #dc3545; }
+        .answer-key {
+            padding: 15px;
+            margin: 10px 0;
+            border-radius: 6px;
+        }
+        .hidden { display: none; }
+    </style>
+</head>
+<body>
+    <div class="timer" id="timer">60:00</div>
+    
+    <div class="container" id="quiz-container">
+        <div class="header">
+            <h1>Java Loops Test - for, while, do-while</h1>
+            <p>Total Questions: 30 | Time: 60 Minutes</p>
+        </div>
+        
+        <form id="quiz-form"></form>
+        <button class="btn" onclick="submitQuiz()">Submit Test</button>
+    </div>
+
+    <div class="container result" id="result-container">
+        <h1>Test Completed!</h1>
+        <div class="score" id="score"></div>
+        <p id="percentage"></p>
+        <div class="result-details" id="result-details"></div>
+        <button class="btn" onclick="location.reload()">Retake Test</button>
+    </div>
+
+    <script>
+        const questions = [
+            {q: "for(int i=1; i<=5; i++)\n{\n    System.out.print(i+\" \");\n}", options: ["1 2 3 4", "1 2 3 4 5", "0 1 2 3 4", "Error"], ans: 1},
+            {q: "for(int i=5; i>=1; i--)\n{\n    System.out.print(i+\" \");\n}", options: ["1 2 3 4 5", "5 4 3 2 1", "5 4 3 2", "Error"], ans: 1},
+            {q: "for(int i=0; i<5; i++);\n{\n    System.out.print(\"Hello\");\n}", options: ["5 times", "1 time", "Infinite", "Error"], ans: 1},
+            {q: "int i=1;\nwhile(i<=3)\n{\n    System.out.print(i+\" \");\n    i++;\n}", options: ["1 2 3", "1 2", "0 1 2", "Error"], ans: 0},
+            {q: "int i=5;\nwhile(i>0)\n{\n    System.out.print(i+\" \");\n    i--;\n}", options: ["5 4 3 2 1", "1 2 3 4 5", "Infinite", "Error"], ans: 0},
+            {q: "int i=1;\ndo{\n    System.out.print(i+\" \");\n    i++;\n}while(i<=3);", options: ["1 2 3", "1 2", "2 3", "Error"], ans: 0},
+            {q: "int i=10;\ndo{\n    System.out.print(i);\n}while(i<5);", options: ["Nothing", "10", "Infinite", "Error"], ans: 1},
+            {q: "for(int i=1;i<=5;i++)\n{\n    if(i==3)\n        break;\n    System.out.print(i+\" \");\n}", options: ["1 2", "1 2 3", "1 2 3 4 5", "Error"], ans: 0},
+            {q: "for(int i=1;i<=5;i++)\n{\n    if(i==3)\n        continue;\n    System.out.print(i+\" \");\n}", options: ["1 2 4 5", "1 2 3 4 5", "1 2", "Error"], ans: 0},
+            {q: "for(int i=0;i<3;i++)\n{\n    System.out.print(i);\n}", options: ["012", "123", "0123", "Error"], ans: 0},
+            {q: "for(int i=1;i<=3;i++)\n{\n    for(int j=1;j<=2;j++)\n    {\n        System.out.print(\"*\");\n    }\n}", options: ["******", "***", "****", "Error"], ans: 0},
+            {q: "for(int i=1;i<=3;i++)\n{\n    System.out.print(i);\n    i++;\n}", options: ["123", "13", "12", "Error"], ans: 1},
+            {q: "int sum=0;\nfor(int i=1;i<=3;i++)\n{\n    sum+=i;\n}\nSystem.out.print(sum);", options: ["3", "6", "9", "10"], ans: 1},
+            {q: "for(;;)\n{\n    break;\n}\nSystem.out.print(\"Done\");", options: ["Infinite", "Done", "Error", "Nothing"], ans: 1},
+            {q: "int i=0;\nwhile(i<3)\n{\n    System.out.print(i++);\n}", options: ["012", "123", "01", "Error"], ans: 0},
+            {q: "for(int i=1;i<=5;i++)\n{\n    if(i%2==0)\n        System.out.print(i);\n}", options: ["24", "135", "12345", "Error"], ans: 0},
+            {q: "for(int i=1;i<=5;i+=2)\n{\n    System.out.print(i);\n}", options: ["12345", "135", "24", "Error"], ans: 1},
+            {q: "int i=1;\nwhile(i<5)\n{\n    i++;\n}\nSystem.out.print(i);", options: ["4", "5", "6", "Error"], ans: 1},
+            {q: "for(int i=1;i<=3;i++)\n{\n    System.out.print(i+\" \");\n}\nSystem.out.print(i);", options: ["1 2 3", "Compile Time Error", "1233", "123"], ans: 1},
+            {q: "for(int i=1;i<=3;i++)\n{\n    for(int j=1;j<=i;j++)\n    {\n        System.out.print(j);\n    }\n}", options: ["112123", "123123", "123", "Error"], ans: 0},
+            {q: "for(int i=0;i<5;i++)\n{\n    if(i==2) continue;\n    System.out.print(i);\n}", options: ["0134", "01234", "0124", "Error"], ans: 0},
+            {q: "for(int i=1;i<=5;i++)\n{\n    if(i==4) break;\n    System.out.print(i);\n}", options: ["123", "1234", "12345", "Error"], ans: 0},
+            {q: "int count=0;\nfor(int i=1;i<=5;i++)\n{\n    count++;\n}\nSystem.out.print(count);", options: ["4", "5", "6", "Error"], ans: 1},
+            {q: "for(int i=1,j=5;i<j;i++,j--)\n{\n    System.out.print(i+j);\n}", options: ["666", "555", "123", "Error"], ans: 0},
+            {q: "int i=1;\nwhile(i<=3)\n{\n    System.out.print(i);\n    i+=2;\n}", options: ["13", "123", "12", "Error"], ans: 0},
+            {q: "for(int i=1;i<=3;i++)\n{\n    System.out.print(i);\n}", options: ["123", "012", "1234", "Error"], ans: 0},
+            {q: "int i=0;\ndo{\n    System.out.print(i);\n    i++;\n}while(i<3);", options: ["012", "123", "01", "Error"], ans: 0},
+            {q: "for(int i=1;i<=3;i++)\n{\n    for(int j=1;j<=3;j++)\n    {\n        if(j==2) continue;\n        System.out.print(j);\n    }\n}", options: ["131313", "123123123", "111333", "Error"], ans: 0},
+            {q: "for(int i=1;i<=3;i++)\n{\n    if(i==2)\n        break;\n    System.out.print(i);\n}", options: ["1", "12", "123", "Error"], ans: 0},
+            {q: "int i=5;\nwhile(i-->0)\n{\n    System.out.print(i);\n}", options: ["54321", "43210", "01234", "Error"], ans: 1}
+        ];
+
+        const form = document.getElementById('quiz-form');
+        questions.forEach((item, index) => {
+            const qNum = index + 1;
+            const div = document.createElement('div');
+            div.className = 'question-block';
+            div.innerHTML = `
+                <h3>Q${qNum}.</h3>
+                <div class="code">${item.q}</div>
+                <div class="options">
+                    ${item.options.map((opt, i) => `
+                        <label>
+                            <input type="radio" name="q${index}" value="${i}">
+                            ${String.fromCharCode(65 + i)}) ${opt}
+                        </label>
+                    `).join('')}
+                </div>
+            `;
+            form.appendChild(div);
+        });
+
+        // Timer - 60 minutes
+        let timeLeft = 60 * 60;
+        const timerEl = document.getElementById('timer');
+        const timerInterval = setInterval(() => {
+            timeLeft--;
+            const mins = Math.floor(timeLeft / 60);
+            const secs = timeLeft % 60;
+            timerEl.textContent = `${mins}:${secs.toString().padStart(2, '0')}`;
+            
+            if (timeLeft <= 0) {
+                clearInterval(timerInterval);
+                submitQuiz();
+            }
+            if (timeLeft < 300) timerEl.style.background = '#ff3838';
+        }, 1000);
+
+        function submitQuiz() {
+            clearInterval(timerInterval);
+            let score = 0;
+            let resultHTML = '';
+            
+            questions.forEach((item, index) => {
+                const selected = document.querySelector(`input[name="q${index}"]:checked`);
+                const userAns = selected ? parseInt(selected.value) : -1;
+                const isCorrect = userAns === item.ans;
+                if (isCorrect) score++;
+                
+                if (userAns !== -1) {
+                    resultHTML += `
+                        <div class="answer-key ${isCorrect ? 'correct' : 'incorrect'}">
+                            <strong>Q${index + 1}:</strong> ${isCorrect ? '✅ Correct' : '❌ Incorrect'}<br>
+                            <strong>Your Answer:</strong> ${userAns === -1 ? 'Not Attempted' : String.fromCharCode(65 + userAns) + ') ' + item.options[userAns]}<br>
+                            ${!isCorrect ? `<strong>Correct Answer:</strong> ${String.fromCharCode(65 + item.ans)}) ${item.options[item.ans]}` : ''}
+                        </div>
+                    `;
+                } else {
+                    resultHTML += `
+                        <div class="answer-key incorrect">
+                            <strong>Q${index + 1}:</strong> ❌ Not Attempted<br>
+                            <strong>Correct Answer:</strong> ${String.fromCharCode(65 + item.ans)}) ${item.options[item.ans]}
+                        </div>
+                    `;
+                }
+            });
+            
+            document.getElementById('quiz-container').classList.add('hidden');
+            document.getElementById('result-container').style.display = 'block';
+            document.getElementById('score').textContent = `${score} / 30`;
+            document.getElementById('percentage').textContent = `Percentage: ${(score/30*100).toFixed(2)}%`;
+            document.getElementById('result-details').innerHTML = resultHTML;
+            document.getElementById('timer').style.display = 'none';
+            window.scrollTo(0, 0);
+        }
+    </script>
+</body>
+</html>
